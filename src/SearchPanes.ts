@@ -906,9 +906,10 @@ export default class SearchPanes {
 		var hostSettings = this.s.dt.settings()[0];
 
 		// When the panes update, we check it the clear buttons needs to be
-		// updated
-		let documentDraw = (e: Event) => {
-			if (this.dom.container.find(e.target as HTMLElement).length) {
+		// updated. The settings are checked rather than the event target, as the
+		// target is the shadow host if the table is inside a shadow root.
+		let documentDraw = (e: Event, settings: Context) => {
+			if (this.dom.container.find(settings.table).length) {
 				this._updateFilterCount();
 			}
 		};
